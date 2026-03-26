@@ -11,18 +11,20 @@ namespace ReactAPI.Controllers
         private readonly IUserAddressService _service;
         public AddressController(IUserAddressService service) => _service = service;
 
-        [HttpGet("{userPublicId}")]
+        [HttpGet("GetByUser")]
         public async Task<List<UserAddressDto>> GetByUser(Guid userPublicId)
-            => await _service.GetByUserAsync(userPublicId);
+        {
+            return await _service.GetByUserAsync(userPublicId);
+        }
 
-        [HttpPost]
+        [HttpPost("Create")]
         public async Task<IActionResult> Create(UserAddressCreateDto dto)
         {
             var result = await _service.CreateAsync(dto);
             return result ? Ok() : BadRequest("User not found");
         }
 
-        [HttpDelete("{publicId}")]
+        [HttpDelete("Delete")]
         public async Task<IActionResult> Delete(Guid publicId)
         {
             var result = await _service.DeleteAsync(publicId);

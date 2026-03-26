@@ -11,31 +11,34 @@ namespace ReactAPI.Controllers
         private readonly IProductService _service;
         public ProductController(IProductService service) => _service = service;
 
-        [HttpGet]
-        public async Task<List<ProductDto>> GetAll() => await _service.GetAllAsync();
+        [HttpGet("GetAll")]
+        public async Task<List<ProductDto>> GetAll()
+        {
+            return await _service.GetAllAsync();
+        }
 
-        [HttpGet("{publicId}")]
+        [HttpGet("GetById")]
         public async Task<IActionResult> GetById(Guid publicId)
         {
             var p = await _service.GetByPublicIdAsync(publicId);
             return p == null ? NotFound() : Ok(p);
         }
 
-        [HttpPost]
+        [HttpPost("Create")]
         public async Task<IActionResult> Create(ProductCreateDto dto)
         {
             await _service.CreateAsync(dto);
             return Ok();
         }
 
-        [HttpPut]
+        [HttpPut("Update")]
         public async Task<IActionResult> Update(ProductUpdateDto dto)
         {
             var result = await _service.UpdateAsync(dto);
             return result ? Ok() : NotFound();
         }
 
-        [HttpDelete("{publicId}")]
+        [HttpDelete("Delete")]
         public async Task<IActionResult> Delete(Guid publicId)
         {
             var result = await _service.DeleteAsync(publicId);

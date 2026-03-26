@@ -11,18 +11,20 @@ namespace ReactAPI.Controllers
         private readonly ICommentService _service;
         public CommentController(ICommentService service) => _service = service;
 
-        [HttpGet("{productPublicId}")]
+        [HttpGet("GetByProduct")]
         public async Task<List<CommentDto>> GetByProduct(Guid productPublicId)
-            => await _service.GetByProductAsync(productPublicId);
+        {
+            return await _service.GetByProductAsync(productPublicId);
+        }
 
-        [HttpPost]
+        [HttpPost("Create")]
         public async Task<IActionResult> Create(CommentCreateDto dto)
         {
             var result = await _service.CreateAsync(dto);
             return result ? Ok() : BadRequest("User or product not found");
         }
 
-        [HttpDelete("{publicId}")]
+        [HttpDelete("Delete")]
         public async Task<IActionResult> Delete(Guid publicId)
         {
             var result = await _service.DeleteAsync(publicId);

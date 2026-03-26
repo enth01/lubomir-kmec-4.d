@@ -15,7 +15,7 @@ namespace ReactAPI.Controllers
             _userService = userService;
         }
 
-        [HttpGet]
+        [HttpGet("GetAll")]
         public async Task<List<UserDto>> GetAll()
         {
             return await _userService.GetAllAsync();
@@ -41,6 +41,7 @@ namespace ReactAPI.Controllers
         [HttpPut("edit")]
         public async Task<IActionResult> Edit(UserUpdateDto dto)
         {
+            Console.WriteLine($"Received update for user {dto.PublicId}: Name={dto.Name}, Email={dto.Email}");
             var result = await _userService.UpdateAsync(dto);
             if (!result) return BadRequest("Update failed");
             return Ok();
@@ -58,6 +59,14 @@ namespace ReactAPI.Controllers
         public IActionResult Logout()
         {
             return Ok();
+        }
+
+        [HttpGet("GetById")]
+        public async Task<IActionResult> GetById(Guid publicId)
+        {
+            var user = await _userService.GetByPublicIdAsync(publicId);
+            if (user == null) return NotFound();
+            return Ok(user);
         }
     }
 }

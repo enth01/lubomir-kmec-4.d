@@ -69,7 +69,7 @@ namespace biznis.Services
             if (userUpdateDto.Email != null)
             {
                 var user_for_checking_mail = await _userRepository.GetByEmailAsync(userUpdateDto.Email);
-                if (user_for_checking_mail != null) return false;
+                if (user_for_checking_mail != null && user_for_checking_mail.PublicId != userUpdateDto.PublicId) return false;
             }
 
             if (userUpdateDto.Name != null) user.Name = userUpdateDto.Name;

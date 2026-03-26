@@ -11,11 +11,13 @@ namespace ReactAPI.Controllers
         private readonly IOrderService _service;
         public OrderController(IOrderService service) => _service = service;
 
-        [HttpGet("{userPublicId}")]
+        [HttpGet("GetByUser")]
         public async Task<List<OrderDto>> GetByUser(Guid userPublicId)
-            => await _service.GetByUserAsync(userPublicId);
+        {
+            return await _service.GetByUserAsync(userPublicId);
+        }
 
-        [HttpPost]
+        [HttpPost("Create")]
         public async Task<IActionResult> Create(OrderCreateDto dto)
         {
             var result = await _service.CreateAsync(dto);
