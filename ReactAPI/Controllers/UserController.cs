@@ -48,7 +48,7 @@ namespace ReactAPI.Controllers
         }
 
         [HttpDelete("delete")]
-        public async Task<IActionResult> Delete([FromQuery] Guid publicId)
+        public async Task<IActionResult> Delete(Guid publicId)
         {
             var result = await _userService.DeleteAsync(publicId);
             if (!result) return NotFound();
